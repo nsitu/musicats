@@ -115,7 +115,7 @@ const editItem = (data) => {
     })
 
     // Update the heading to indicate edit mode
-    formHeading.textContent = '🐈 Edit Cat'
+    formHeading.textContent = '🎵 Edit Musician'
 
     // Show the popover
     formPopover.showPopover()
@@ -123,7 +123,7 @@ const editItem = (data) => {
 
 // Delete item
 const deleteItem = async (id) => {
-    if (!confirm('Are you sure you want to delete this cat?')) {
+    if (!confirm('Are you sure you want to delete this musician?')) {
         return
     }
 
@@ -172,57 +172,55 @@ const renderItem = (item) => {
 
     const template = /*html*/`  
     <div class="item-heading">
-        <h3> ${item.name} </h3>
-        <div class="microchip-info">
-            <img src="./assets/chip.svg" /> ${item.microchip || '<i>???</i>'} 
+        <h3>
+            ${item.name}
+            ${item.haveWeMet ? '<span class="met-badge">🤝</span>' : ''}
+        </h3>
+        <div class="label-info">
+            ${item.recordLabel ? `<span>📀 ${item.recordLabel}</span>` : ''}
         </div>  
     </div>
-    <div class="item-info"> 
-        <div class="item-icon" style="
-            background: linear-gradient(135deg, 
-            ${item.primaryColor} 0%, 
-            ${item.primaryColor} 40%, 
-            ${item.secondaryColor} 60%, 
-            ${item.secondaryColor} 100%); 
-        ">
-        </div> 
+    <div class="item-info">  
         <div class="stats">
             <div class="stat">
-                <span>Playfulness</span>
-                <meter max="10" min="0" value="${item.playfulness || 0}"></meter> 
+                <span>Energy</span>
+                <meter max="10" min="0" value="${item.energy || 0}"></meter> 
             </div>
             <div class="stat">
-                <span>Appetite</span>
-                <meter max="10" min="0" value="${item.appetite || 0}"></meter> 
+                <span>Popularity</span>
+                <meter max="10" min="0" value="${item.popularity || 0}"></meter> 
             </div>
         </div> 
-            
-         ${calendarWidget(item.birthDate)}
+        ${calendarWidget(item.birthDate)}
     </div>
         
     <div class="item-info">  
-        <section class="breed" style="${item.breed ? '' : 'display:none;'}">  
-            <img src="./assets/ribbon.svg" />  ${item.breed}
+        <section class="genre" style="${item.genre ? '' : 'display:none;'}">  
+            🎸 ${item.genre}
         </section>
-        <section class="food" style="${item.food ? '' : 'display:none;'}">
-             <img src="./assets/${item.food}.svg" /> <span>${item.food} food</span>
-        </section> 
-        <section class="adoption">
-            <img src="./assets/${item.isAdopted ? 'adopted' : 'paw'}.svg" />
-            ${item.isAdopted ? 'Adopted' : 'Available'}
-        </section> 
+        <section class="instruments" style="${item.instruments ? '' : 'display:none;'}">
+            🎹 ${item.instruments}
+        </section>
+        <section class="location" style="${item.location ? '' : 'display:none;'}">
+            📍 ${item.location}
+        </section>
+        <section class="status">
+            ${item.isActive ? '✅ Active' : '💤 Inactive'}
+        </section>
     </div>
 
-    <section class="description" style="${item.description ? '' : 'display:none;'}">  
-        <p>${item.description}</p>
-    </section>
+    ${item.yearsActive ? `<section class="years">🎂 ${item.yearsActive} years in music</section>` : ''}
+    ${item.albumCount ? `<section class="albums">💿 ${item.albumCount} albums</section>` : ''}
+    ${item.website ? `<section class="website"><a href="${item.website}" target="_blank" rel="noopener noreferrer">🌐 Official Website</a></section>` : ''}
 
-        
+    <section class="bio" style="${item.bio ? '' : 'display:none;'}">  
+        <p>${item.bio}</p>
+    </section>
            
-        <div class="item-actions">
-            <button class="edit-btn">Edit</button>
-            <button class="delete-btn">Delete</button>
-        </div>
+    <div class="item-actions">
+        <button class="edit-btn">Edit</button>
+        <button class="delete-btn">Delete</button>
+    </div>
     `
     div.innerHTML = DOMPurify.sanitize(template);
 
@@ -272,7 +270,7 @@ const getData = async () => {
 }
 
 // Revert to the default form title on reset
-myForm.addEventListener('reset', () => formHeading.textContent = '🐈 Share a Cat')
+myForm.addEventListener('reset', () => formHeading.textContent = '🎵 Add a Musician')
 
 // Reset the form when the create button is clicked. 
 createButton.addEventListener('click', myForm.reset())

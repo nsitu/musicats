@@ -36,7 +36,7 @@
 
 <body>
   <header>
-    <h1>Managing Data</h1>
+    <h1>Musician Database</h1>
     <h4>CRUD: a full data lifecycle</h4>
   </header>
   <section id="status">
@@ -47,14 +47,14 @@
   <button
     id="createButton"
     popovertarget="formPopover"
-  >Create New Cat</button>
+  >Create New Musician</button>
 
   <div
     id="formPopover"
     popover
   >
-    <h2>🐈 Share a Cat</h2>
-    <p>Share your kitty with the community</p>
+    <h2>🎵 Add a Musician</h2>
+    <p>Share a musician with the community</p>
     <form id="myForm">
       <!-- Hidden field to store ID for updates -->
       <input
@@ -64,13 +64,13 @@
       />
 
       <fieldset>
-        <label for="name">Cat Name</label>
+        <label for="name">Musician Name</label>
         <input
           required
           type="text"
           name="name"
           id="name"
-          placeholder="e.g. Sofia"
+          placeholder="e.g. Miles Davis"
           autocomplete="off"
         />
         <small class="validation">Name is required</small>
@@ -86,72 +86,46 @@
       </fieldset>
 
       <fieldset>
-        <label for="primaryColor">Primary Color</label>
-        <input
-          type="color"
-          name="primaryColor"
-          id="primaryColor"
-          value="#5f5854"
-        />
-      </fieldset>
-
-      <fieldset>
-        <label for="secondaryColor">Secondary Color</label>
-        <input
-          type="color"
-          name="secondaryColor"
-          id="secondaryColor"
-          value="#c4c8cf"
-        />
-      </fieldset>
-
-      <fieldset>
-        <label for="breed">Breed</label>
+        <label for="genre">Genre</label>
         <select
-          name="breed"
-          id="breed"
+          name="genre"
+          id="genre"
         >
           <option
             value=""
             disabled
             selected
-          >Select a Breed</option>
-          <optgroup label="Domestic">
-            <option value="Abyssinian">Abyssinian</option>
-            <option value="Bengal">Bengal</option>
-            <option value="Burmese">Burmese</option>
-            <option value="Chartreux">Chartreux</option>
-            <option value="Maine Coon">Maine Coon</option>
-            <option value="Persian">Persian</option>
-            <option value="Ragdoll">Ragdoll</option>
-            <option value="Shorthair">Shorthair</option>
-            <option value="Siamese">Siamese</option>
-            <option value="Sphynx">Sphynx</option>
-            <option value="Ragamuffin">Ragamuffin</option>
-          </optgroup>
-          <optgroup label="Exotic">
-            <option value="Tiger">Tiger</option>
-            <option value="Lion">Lion</option>
-            <option value="Panther">Panther</option>
-            <option value="Jaguar">Jaguar</option>
-            <option value="Lynx">Lynx</option>
+          >Select a Genre</option>
+          <optgroup label="Popular">
+            <option value="Rock">Rock</option>
+            <option value="Pop">Pop</option>
+            <option value="Hip Hop">Hip Hop</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Classical">Classical</option>
+            <option value="Electronic">Electronic</option>
+            <option value="Country">Country</option>
+            <option value="R&B">R&B</option>
+            <option value="Metal">Metal</option>
+            <option value="Folk">Folk</option>
           </optgroup>
           <optgroup label="Other">
+            <option value="Indie">Indie</option>
+            <option value="Blues">Blues</option>
+            <option value="Reggae">Reggae</option>
             <option value="Other">Other</option>
-            <option value="Unknown">Unknown</option>
           </optgroup>
         </select>
       </fieldset>
 
       <fieldset>
-        <label for="description">Description</label>
+        <label for="bio">Biography</label>
         <small>Provide a brief biography.</small>
         <textarea
           placeholder="Biography"
           required
           minlength="20"
-          name="description"
-          id="description"
+          name="bio"
+          id="bio"
           rows="6"
           cols="30"
         ></textarea>
@@ -159,84 +133,109 @@
       </fieldset>
 
       <fieldset>
-        <label for="playfulness">Playfulness</label>
-        <small>Chill or chaotic?</small>
+        <label for="energy">Performance Energy</label>
+        <small>Mellow or high-energy?</small>
         <input
           type="range"
           min="0"
           max="10"
-          name="playfulness"
-          id="playfulness"
+          name="energy"
+          id="energy"
         />
       </fieldset>
 
       <fieldset>
-        <label for="appetite">Appetite</label>
-        <small>Is this a hungry Cat?</small>
+        <label for="popularity">Popularity</label>
+        <small>Fanbase size and recognition</small>
         <input
           type="range"
           min="0"
           max="10"
-          name="appetite"
-          id="appetite"
+          name="popularity"
+          id="popularity"
         />
       </fieldset>
 
       <fieldset>
-        <legend>Food</legend>
-        <small>Any Preferences?</small>
-        <label for="wet">
-          <input
-            type="radio"
-            id="wet"
-            name="food"
-            value="wet"
-          />
-          <span>Wet</span>
-        </label>
-        <label for="dry">
-          <input
-            type="radio"
-            id="dry"
-            name="food"
-            value="dry"
-          />
-          <span>Dry</span>
-        </label>
-        <label for="mixed">
-          <input
-            type="radio"
-            id="mixed"
-            name="food"
-            value="mixed"
-          />
-          <span>Mixed</span>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Rescue Status</legend>
-        <label for="isAdopted">
+        <legend>Status</legend>
+        <label for="isActive">
           <input
             type="checkbox"
-            name="isAdopted"
-            id="isAdopted"
+            name="isActive"
+            id="isActive"
           />
-          <span>Adopted</span>
+          <span>Currently Active</span>
+        </label>
+        <label for="haveWeMet">
+          <input
+            type="checkbox"
+            name="haveWeMet"
+            id="haveWeMet"
+          />
+          <span>Have we met before?</span>
         </label>
       </fieldset>
 
       <fieldset>
-        <label for="microchip">Microchip Number</label>
-        <small>It's usually nine digits</small>
+        <label for="recordLabel">Record Label</label>
+        <small>Label or management company</small>
         <input
-          required
+          type="text"
+          name="recordLabel"
+          id="recordLabel"
+          placeholder="e.g. Atlantic Records"
+        />
+      </fieldset>
+
+      <fieldset>
+        <label for="instruments">Instruments</label>
+        <input
+          type="text"
+          name="instruments"
+          id="instruments"
+          placeholder="e.g. Guitar, Vocals"
+        />
+      </fieldset>
+
+      <fieldset>
+        <label for="location">Location</label>
+        <input
+          type="text"
+          name="location"
+          id="location"
+          placeholder="e.g. Nashville, TN"
+        />
+      </fieldset>
+
+      <fieldset>
+        <label for="yearsActive">Years Active</label>
+        <input
           type="number"
-          name="microchip"
-          step="1"
-          max="999999999"
-          id="microchip"
-          placeholder="e.g. 123456789"
+          name="yearsActive"
+          id="yearsActive"
+          min="0"
+          max="100"
+        />
+      </fieldset>
+
+      <fieldset>
+        <label for="albumCount">Album Count</label>
+        <input
+          type="number"
+          name="albumCount"
+          id="albumCount"
+          min="0"
+          max="1000"
+        />
+      </fieldset>
+
+      <fieldset>
+        <label for="website">Website</label>
+        <input
+          type="url"
+          name="website"
+          id="website"
+          placeholder="https://..."
         />
       </fieldset>
 
@@ -253,7 +252,7 @@
   </div>
 
   <main>
-    <h2>🐈 Noteworthy Cats</h2>
+    <h2>🎵 Notable Musicians</h2>
     <section id="contentArea"></section>
   </main>
 
